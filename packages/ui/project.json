@@ -1,0 +1,14 @@
+{
+  "name": "ui",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "cache": true,
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "pack": {
+      "dependsOn": ["build"],
+      "command": "npm pack --workspace packages/ui --ignore-scripts"
+    }
+  }
+}

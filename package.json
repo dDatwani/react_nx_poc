@@ -1,0 +1,28 @@
+{
+  "name": "react_nx_poc",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "nextjs_poc",
+    "reactjs_poc",
+    "packages/ui"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev:next": "nx dev nextjs_poc",
+    "dev:react": "nx dev reactjs_poc",
+    "storybook": "nx storybook ui",
+    "build": "nx run-many -t build",
+    "check": "nx run-many -t typecheck && nx lint nextjs_poc && nx test nextjs_poc"
+  },
+  "devDependencies": {
+    "nx": "24.1.1",
+    "webpack": "5.105.4"
+  },
+  "overrides": {
+    "webpack": "5.105.4",
+    "enhanced-resolve": "5.20.0"
+  }
+}

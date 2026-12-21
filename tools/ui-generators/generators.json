@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "component": {
+      "description": "Scaffold a shared component and story, or register an existing component.",
+      "implementation": "./component.cjs",
+      "schema": "./component.schema.json"
+    }
+  }
+}

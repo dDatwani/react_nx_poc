@@ -1,0 +1,26 @@
+{
+  "name": "@next-poc/remote",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "NEXT_PRIVATE_LOCAL_WEBPACK=true next dev --hostname 127.0.0.1 --port ${NEXT_POC_REMOTE_PORT:-3401}",
+    "build": "NEXT_PRIVATE_LOCAL_WEBPACK=true next build",
+    "start": "NEXT_PRIVATE_LOCAL_WEBPACK=true next start --hostname 127.0.0.1 --port ${NEXT_POC_REMOTE_PORT:-3401}",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "15.5.29",
+    "@module-federation/nextjs-mf": "8.9.4",
+    "webpack": "5.105.4",
+    "styled-jsx": "5.1.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@react-nx-poc/ui": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

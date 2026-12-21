@@ -1,0 +1,5 @@
+{
+  "name": "@react-nx-poc/ui-generators",
+  "private": true,
+  "generators": "./generators.json"
+}

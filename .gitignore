@@ -1,0 +1,16 @@
+node_modules/
+.nx/
+.next/
+.dev/
+dist/
+storybook-static/
+playwright-report/
+test-results/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.*
+!.env.example
+*.tgz
+.DS_Store

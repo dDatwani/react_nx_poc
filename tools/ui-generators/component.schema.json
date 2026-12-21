@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "title": "Shared UI component",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Component name in kebab-case, for example status-label.",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      }
+    },
+    "existing": {
+      "type": "boolean",
+      "description": "Register the named exports of an existing component, such as a shadcn component.",
+      "default": false
+    }
+  },
+  "required": ["name"],
+  "additionalProperties": false
+}

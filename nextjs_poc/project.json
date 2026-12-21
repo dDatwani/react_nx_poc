@@ -1,0 +1,32 @@
+{
+  "name": "nextjs_poc",
+  "projectType": "application",
+  "implicitDependencies": [
+    "ui"
+  ],
+  "targets": {
+    "e2e": {
+      "command": "npm run test:e2e",
+      "options": {
+        "cwd": "nextjs_poc"
+      }
+    },
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "nextjs_poc",
+        "commands": [
+          "npm run dev:remote",
+          "npm run dev:host"
+        ],
+        "parallel": true
+      }
+    },
+    "test": {
+      "command": "npm run test:ci",
+      "options": {
+        "cwd": "nextjs_poc"
+      }
+    }
+  }
+}
