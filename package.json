@@ -15,7 +15,8 @@
     "dev:react": "nx dev reactjs_poc",
     "storybook": "nx storybook ui",
     "build": "nx run-many -t build",
-    "check": "nx run-many -t typecheck && nx lint nextjs_poc && nx test nextjs_poc"
+    "check": "nx run-many -t typecheck && nx lint nextjs_poc && nx test nextjs_poc",
+    "test:sso": "nx run-many -t build -p nextjs_poc reactjs_poc && playwright test --config sso/playwright.config.ts"
   },
   "devDependencies": {
     "nx": "24.1.1",
@@ -24,5 +25,10 @@
   "overrides": {
     "webpack": "5.105.4",
     "enhanced-resolve": "5.20.0"
+  },
+  "dependencies": {
+    "iron-session": "8.0.4",
+    "openid-client": "6.9.1",
+    "react-hook-form": "7.94.0"
   }
 }

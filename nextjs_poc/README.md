@@ -12,6 +12,12 @@ Install from the [workspace root](../README.md), then run `npx nx dev nextjs_poc
 
 The application keeps its existing Pages Router and webpack versions for compatibility with `@module-federation/nextjs-mf`.
 
+Open `/component-lab` on the host to try the shared shadcn components and React Hook Form validation. The [workspace guide](../README.md#starter-components-and-form-demo) has the component and form API details.
+
+## Single sign-on
+
+Open `/account` on the host. The Pages Router handles sign-in, callback, and sign-out at `/api/auth/*` and renders the account with `getServerSideProps`. Copy or merge the [local environment example](./apps/host/.env.example) to enable development Keycloak. See the [workspace SSO guide](../README.md#single-sign-on) for the realm, test, and production environment settings.
+
 ## Verify and run a production build locally
 
 From the workspace root, run `npx nx test nextjs_poc` for Jest and `npx nx e2e nextjs_poc` for Playwright. See the [workspace test instructions](../README.md#run-checks-and-tests) for installing Chromium and freeing the test ports.
@@ -32,5 +38,7 @@ On Render, create two web services from the monorepo and use its root as each se
 | ------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
 | Remote  | `npm ci --include=dev && npx nx build ui && npm run build --prefix nextjs_poc/apps/remote` | `npm exec --prefix nextjs_poc/apps/remote -- next start --hostname 0.0.0.0 --port "$PORT"` |
 | Host    | `npm ci --include=dev && npx nx build ui && npm run build --prefix nextjs_poc/apps/host`   | `npm exec --prefix nextjs_poc/apps/host -- next start --hostname 0.0.0.0 --port "$PORT"`   |
+
+For SSO, configure only the host service with the [production SSO variables](../README.md#configure-a-client-provider-in-production).
 
 Set `NEXT_PUBLIC_CATALOG_REMOTE_ORIGIN` on the host to the deployed remote URL before building the host. Rebuild the host if the remote URL changes. The package is built from the monorepo during deployment and doesn't need to be published first.

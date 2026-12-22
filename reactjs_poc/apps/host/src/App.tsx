@@ -1,4 +1,7 @@
 import { Suspense, useEffect, useState, type ComponentType } from "react";
+import { AccountPage } from "../../../../sso/account";
+import type { AccountState } from "../../../../sso/server";
+import { ComponentLab } from "../../../../examples/component-lab";
 import type { CatalogData, CatalogProps } from "../../../shared/catalog";
 import { Document } from "../../../shared/Document";
 
@@ -8,7 +11,9 @@ export type PageData =
       remoteOrigin: string;
       catalogReady: boolean;
     } & CatalogData)
-  | ({ page: "reports"; remoteOrigin: string } & CatalogProps);
+  | ({ page: "reports"; remoteOrigin: string } & CatalogProps)
+  | { page: "component-lab" }
+  | { page: "account"; account: AccountState; signInFailed: boolean };
 
 type Props = {
   data: PageData;
@@ -64,12 +69,31 @@ export function App({ data, ProductList, ReportPanel }: Props) {
             >
               Reports
             </a>
+            <a
+              href="/component-lab"
+              aria-current={data.page === "component-lab" ? "page" : undefined}
+            >
+              Component lab
+            </a>
+            <a
+              href="/account"
+              aria-current={data.page === "account" ? "page" : undefined}
+            >
+              Account
+            </a>
           </nav>
         </div>
       </header>
 
       <main className="frame content">
-        {data.page === "catalog" ? (
+        {data.page === "component-lab" ? (
+          <ComponentLab />
+        ) : data.page === "account" ? (
+          <AccountPage
+            account={data.account}
+            signInFailed={data.signInFailed}
+          />
+        ) : data.page === "catalog" ? (
           <>
             <h1>Product catalog</h1>
             <p className="page-description">
@@ -101,8 +125,13 @@ export function App({ data, ProductList, ReportPanel }: Props) {
 }
 
 export function HostDocument(props: Props) {
-  const title =
-    props.data.page === "catalog" ? "Product catalog" : "Inventory report";
+  const titles = {
+    catalog: "Product catalog",
+    reports: "Inventory report",
+    "component-lab": "Component lab",
+    account: "Account",
+  };
+  const title = titles[props.data.page];
   return (
     <Document title={title + " | Core React POC"} data={props.data}>
       <App {...props} />

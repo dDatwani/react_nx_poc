@@ -6,6 +6,7 @@ import { StoreProvider } from "../store/store";
 import { HostShell } from "../../../../shared/HostShell";
 import "@react-nx-poc/ui/styles.css";
 import "../../../../shared/catalog.css";
+import "../../../../../examples/component-lab.css";
 
 export default function App({ Component, pageProps, router }: AppProps) {
   // Next supplies the live Pages Router even when federation duplicates Link's context.
@@ -38,6 +39,12 @@ export default function App({ Component, pageProps, router }: AppProps) {
             </Link>
             <Link href="/reports" onClick={navigate}>
               Reports
+            </Link>
+            <Link href="/component-lab" onClick={navigate}>
+              Component lab
+            </Link>
+            <Link href="/account" onClick={navigate}>
+              Account
             </Link>
           </>
         }

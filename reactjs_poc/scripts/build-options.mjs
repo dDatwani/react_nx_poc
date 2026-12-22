@@ -9,7 +9,11 @@ const require = createRequire(import.meta.url);
 
 export const stylesEntry = path.join(root, "shared", "catalog.css");
 const uiStyles = require.resolve("@react-nx-poc/ui/styles.css");
-export const styleInputs = [uiStyles, stylesEntry];
+export const styleInputs = [
+  uiStyles,
+  stylesEntry,
+  path.resolve(root, "../examples/component-lab.css"),
+];
 
 export function outputDirectory(name, development = false) {
   return path.join(root, "apps", name, development ? ".dev" : "dist");

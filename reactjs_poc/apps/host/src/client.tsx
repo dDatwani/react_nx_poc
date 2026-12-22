@@ -13,6 +13,11 @@ async function hydratePage() {
     throw new Error("The server omitted the page data.");
 
   const data = JSON.parse(bootstrap.textContent) as PageData;
+  if (data.page === "component-lab" || data.page === "account") {
+    hydrateRoot(document, <HostDocument data={data} />);
+    return;
+  }
+
   const loadComponent = createCatalogFederation(data.remoteOrigin);
   const ReportPanel = lazy(() =>
     loadComponent("ReportPanel").catch(() => ({ default: ReportUnavailable })),

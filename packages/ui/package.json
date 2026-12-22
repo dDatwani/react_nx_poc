@@ -72,7 +72,137 @@
         "default": "./dist/cjs/lib/utils.js"
       }
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./components/input": {
+      "import": {
+        "types": "./dist/esm/components/input.d.ts",
+        "default": "./dist/esm/components/input.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/input.d.ts",
+        "default": "./dist/cjs/components/input.js"
+      }
+    },
+    "./components/textarea": {
+      "import": {
+        "types": "./dist/esm/components/textarea.d.ts",
+        "default": "./dist/esm/components/textarea.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/textarea.d.ts",
+        "default": "./dist/cjs/components/textarea.js"
+      }
+    },
+    "./components/checkbox": {
+      "import": {
+        "types": "./dist/esm/components/checkbox.d.ts",
+        "default": "./dist/esm/components/checkbox.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/checkbox.d.ts",
+        "default": "./dist/cjs/components/checkbox.js"
+      }
+    },
+    "./components/radio-group": {
+      "import": {
+        "types": "./dist/esm/components/radio-group.d.ts",
+        "default": "./dist/esm/components/radio-group.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/radio-group.d.ts",
+        "default": "./dist/cjs/components/radio-group.js"
+      }
+    },
+    "./components/select": {
+      "import": {
+        "types": "./dist/esm/components/select.d.ts",
+        "default": "./dist/esm/components/select.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/select.d.ts",
+        "default": "./dist/cjs/components/select.js"
+      }
+    },
+    "./components/calendar": {
+      "import": {
+        "types": "./dist/esm/components/calendar.d.ts",
+        "default": "./dist/esm/components/calendar.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/calendar.d.ts",
+        "default": "./dist/cjs/components/calendar.js"
+      }
+    },
+    "./components/spinner": {
+      "import": {
+        "types": "./dist/esm/components/spinner.d.ts",
+        "default": "./dist/esm/components/spinner.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/spinner.d.ts",
+        "default": "./dist/cjs/components/spinner.js"
+      }
+    },
+    "./components/label": {
+      "import": {
+        "types": "./dist/esm/components/label.d.ts",
+        "default": "./dist/esm/components/label.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/label.d.ts",
+        "default": "./dist/cjs/components/label.js"
+      }
+    },
+    "./components/separator": {
+      "import": {
+        "types": "./dist/esm/components/separator.d.ts",
+        "default": "./dist/esm/components/separator.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/separator.d.ts",
+        "default": "./dist/cjs/components/separator.js"
+      }
+    },
+    "./components/field": {
+      "import": {
+        "types": "./dist/esm/components/field.d.ts",
+        "default": "./dist/esm/components/field.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/field.d.ts",
+        "default": "./dist/cjs/components/field.js"
+      }
+    },
+    "./components/widget": {
+      "import": {
+        "types": "./dist/esm/components/widget.d.ts",
+        "default": "./dist/esm/components/widget.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/widget.d.ts",
+        "default": "./dist/cjs/components/widget.js"
+      }
+    },
+    "./components/sidebar": {
+      "import": {
+        "types": "./dist/esm/components/sidebar.d.ts",
+        "default": "./dist/esm/components/sidebar.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/sidebar.d.ts",
+        "default": "./dist/cjs/components/sidebar.js"
+      }
+    },
+    "./components/date-picker": {
+      "import": {
+        "types": "./dist/esm/components/date-picker.d.ts",
+        "default": "./dist/esm/components/date-picker.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/date-picker.d.ts",
+        "default": "./dist/cjs/components/date-picker.js"
+      }
+    }
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -82,6 +212,7 @@
     "prepack": "npm run build"
   },
   "dependencies": {
+    "@daypicker/react": "10.0.3",
     "@radix-ui/react-dialog": "1.3.4",
     "@radix-ui/react-slot": "1.5.3",
     "class-variance-authority": "0.7.1",
@@ -97,17 +228,17 @@
   "devDependencies": {
     "@storybook/addon-docs": "11.0.6",
     "@storybook/react-vite": "11.0.6",
-    "@types/react": "19.3.4",
-    "@types/react-dom": "19.3.0",
-    "storybook": "11.0.6",
-    "typescript": "5.9.3",
-    "vite": "8.4.4",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "24.10.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "esbuild": "0.28.2",
     "postcss": "8.5.35",
+    "storybook": "11.0.6",
     "tailwindcss": "4.3.5",
-    "tw-animate-css": "1.5.0"
+    "tw-animate-css": "1.5.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
   },
   "description": "Shared shadcn components and design tokens for React 19 applications",
   "type": "module",

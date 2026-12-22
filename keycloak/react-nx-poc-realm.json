@@ -1,0 +1,62 @@
+{
+  "realm": "react-nx-poc",
+  "displayName": "React Nx SSO Lab",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "clients": [
+    {
+      "clientId": "react-nx-next-host",
+      "name": "Next.js POC",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "local-keycloak-next-client",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:3400/api/auth/callback"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://127.0.0.1:3400/account"
+      }
+    },
+    {
+      "clientId": "react-nx-react-host",
+      "name": "React and Express POC",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "local-keycloak-react-client",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:3420/api/auth/callback"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://127.0.0.1:3420/account"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "sso-demo",
+      "firstName": "SSO",
+      "lastName": "Tester",
+      "email": "sso-demo@example.test",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "sso-demo-local",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

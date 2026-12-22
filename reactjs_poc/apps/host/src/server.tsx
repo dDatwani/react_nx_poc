@@ -1,11 +1,17 @@
+import { existsSync } from "node:fs";
 import path from "node:path";
 import express from "express";
+import { createSso } from "../../../../sso/server";
 import { loadCatalog, products } from "../../../shared/catalog";
 import { renderPage } from "../../../shared/render-page";
 import { HostDocument, type PageData } from "./App";
 import { createCatalogFederation } from "./federation";
 
+const localEnv = path.join(__dirname, "../.env.local");
+if (existsSync(localEnv)) process.loadEnvFile(localEnv);
+
 const app = express();
+const sso = createSso("react");
 const port = Number(process.env.HOST_PORT || 3420);
 const bindAddress = process.env.BIND_ADDRESS || "127.0.0.1";
 const remoteOrigin = new URL(
@@ -43,6 +49,33 @@ app.get("/catalog", async (_request, response) => {
 app.get("/reports", (_request, response) => {
   const data: PageData = { page: "reports", products, remoteOrigin };
   renderPage(response, <HostDocument data={data} />, "/assets/client.js");
+});
+
+app.get("/component-lab", (_request, response) => {
+  renderPage(
+    response,
+    <HostDocument data={{ page: "component-lab" }} />,
+    "/assets/client.js",
+  );
+});
+
+app.all("/api/auth/:action", (req, res) =>
+  sso.auth(req, res, req.params.action),
+);
+
+app.get("/account", async (req, res) => {
+  const account = await sso.account(req, res);
+  renderPage(
+    res,
+    <HostDocument
+      data={{
+        page: "account",
+        account,
+        signInFailed: req.query.signin === "failed",
+      }}
+    />,
+    "/assets/client.js",
+  );
 });
 
 app.listen(port, bindAddress, () => {
