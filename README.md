@@ -45,6 +45,14 @@ The equivalent npm shortcuts are `npm run dev:next`, `npm run dev:react`, and `n
 
 Open `/catalog` to see server-rendered products. Select **View Desk lamp** to open the dialog in `#modal-root`. Open `/reports` to see the browser load the report from the remote. Next.js reloads on source edits. The React POC watches source files and rebuilds the changed bundles. Refresh its browser tab to see updates.
 
+## Light and dark themes
+
+Use **Color theme** in either host's header to choose **System**, **Light**, or **Dark**. System follows the browser or operating system preference. Each host remembers the choice in that browser. An inline script in the document head restores the active mode before the app hydrates.
+
+Edit both palettes in [tokens.css](./packages/ui/src/styles/tokens.css). The UI build includes them in `@react-nx-poc/ui/styles.css`. Components, federated widgets, and dialogs share the palette set by `data-theme` on the document root. Run `npx nx build ui` after a token change to update the stylesheet used by both hosts.
+
+In Storybook, choose **Theme** in the toolbar to preview components in light or dark. See the [UI package theme guide](./packages/ui/README.md#theme-your-app) for using the tokens and the controlled switcher in another app.
+
 ## Starter components and form demo
 
 Open the Component Lab at [Next.js on port 3400](http://127.0.0.1:3400/component-lab) or [React and Express on port 3420](http://127.0.0.1:3420/component-lab). Both hosts render the form on the server and hydrate it in the browser. Submit the empty form to see validation errors, then fill it in to inspect the values or use **Reset** to clear them.
@@ -150,6 +158,8 @@ Nx runs the shared UI build before building either app. See [Next.js](./nextjs_p
 
 ## Single sign-on
 
+Each host owns its Account screen and auth routes. The [Next.js page](./nextjs_poc/apps/host/src/pages/account.tsx) serves the account through the Pages Router. The [React account view](./reactjs_poc/apps/host/src/AccountPage.tsx) is rendered by the [Express host](./reactjs_poc/apps/host/src/server.tsx). Both render [`SsoButton`](./packages/ui/README.md#use-the-sso-button) from the UI package with the current session status and the host's login and logout URLs. Their shared [server-side OIDC helper](./sso/server.ts) reads the environment and manages login, callback, and session handling.
+
 The [Next.js account](http://127.0.0.1:3400/account) and [React and Express account](http://127.0.0.1:3420/account) use the same OpenID Connect flow. Each host exchanges the authorization code on its server with PKCE, state, and nonce checks. It issues its own encrypted, `HttpOnly` application cookie and renders the account from that cookie on the server. The cookie stores display identity for one hour. Access, refresh, and ID tokens are kept out of the cookie and browser code. The public catalog, reports, and Component Lab still work with SSO disabled. [OpenID Client](https://github.com/panva/openid-client) · [Session management](https://github.com/vvo/iron-session)
 
 ### Run local Keycloak
@@ -179,7 +189,7 @@ Choose **Sign out** to clear that app's session. Local Keycloak then asks you to
 
 ### Configure a client provider in production
 
-Set environment variables **on each host service**. Use a separate confidential web client per host at the client's OIDC provider. The remote services can run without SSO credentials. On Render, enter these settings under the host service's Environment settings. The host reads them at runtime.
+Set environment variables **on each host service**. Use a separate confidential web client per host at the client's OIDC provider. The remote services can run without SSO credentials. On Render, enter these settings under the host service's Environment settings. The host reads them at runtime. Use the same UI package build in both environments.
 
 | Setting                                 | Production value                                                                                                                                       |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |

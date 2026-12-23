@@ -1,6 +1,6 @@
-import { Button } from "@react-nx-poc/ui/components/button";
+import { SsoButton } from "@react-nx-poc/ui/components/sso-button";
 import { Widget } from "@react-nx-poc/ui/components/widget";
-import type { AccountState } from "./server";
+import type { AccountState } from "../../../../sso/server";
 
 export function AccountPage({
   account,
@@ -17,25 +17,25 @@ export function AccountPage({
           <p role="alert">Sign-in could not be completed. Try again.</p>
         )}
         {account.status === "signed-in" && (
-          <form action="/api/auth/logout" method="post">
-            <p className="page-description">
-              Signed in as <strong>{account.name}</strong>.
-            </p>
-            <Button type="submit" variant="outline">
-              Sign out
-            </Button>
-          </form>
+          <p className="page-description">
+            Signed in as <strong>{account.name}</strong>.
+          </p>
         )}
-        {account.status === "signed-out" && (
-          <Button asChild>
-            <a href="/api/auth/login">Sign in with SSO</a>
-          </Button>
+        {(account.status === "signed-in" ||
+          account.status === "signed-out") && (
+          <SsoButton
+            status={account.status}
+            loginHref="/api/auth/login"
+            logoutAction="/api/auth/logout"
+          />
         )}
         {account.status === "disabled" && (
           <p>SSO is disabled. See the README to enable it for this host.</p>
         )}
         {account.status === "unavailable" && (
-          <p>SSO is unavailable. Check the host's environment settings.</p>
+          <p>
+            SSO is unavailable. Check the environment settings for this host.
+          </p>
         )}
       </Widget>
     </>

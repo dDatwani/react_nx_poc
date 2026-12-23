@@ -1,29 +1,9 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
+@import "./tokens.css";
 @source "../";
 
-:root {
-  --background: #f6f8f4;
-  --foreground: #172723;
-  --card: #ffffff;
-  --card-foreground: #172723;
-  --popover: #ffffff;
-  --popover-foreground: #172723;
-  --primary: #17604a;
-  --primary-foreground: #ffffff;
-  --secondary: #e6efe8;
-  --secondary-foreground: #184332;
-  --muted: #e6efe8;
-  --muted-foreground: #42554a;
-  --accent: #e6efe8;
-  --accent-foreground: #184332;
-  --destructive: #a42f31;
-  --destructive-foreground: #ffffff;
-  --border: #dbe5dc;
-  --input: #bccabd;
-  --ring: #177659;
-  --radius: 0.75rem;
-}
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-background: var(--background);

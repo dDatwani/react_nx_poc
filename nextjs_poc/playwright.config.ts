@@ -20,7 +20,8 @@ export default defineConfig({
     },
     {
       command: "npm run start:host",
-      url: hostOrigin + "/reports",
+      // Prime the server-side federation import before parallel browser tests.
+      url: hostOrigin + "/catalog",
     },
   ],
 });

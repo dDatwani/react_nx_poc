@@ -15,7 +15,7 @@ Open `/component-lab` on the host to try the shared shadcn components and React 
 
 ## Single sign-on
 
-Open `/account` on the host. Express handles sign-in, callback, and sign-out at `/api/auth/*` and renders the account before hydration. Copy or merge the [local environment example](./apps/host/.env.example) to enable development Keycloak. See the [workspace SSO guide](../README.md#single-sign-on) for the realm, test, and production environment settings.
+Open `/account` on the host to see the shared `SsoButton` from `@react-nx-poc/ui`. Express handles sign-in, callback, and sign-out at `/api/auth/*` and renders the account before hydration. Copy or merge the [local environment example](./apps/host/.env.example) to enable development Keycloak. For production, set `SSO_MODE=oidc` and supply the client issuer, credentials, and public host origin through the host environment. See the [workspace SSO guide](../README.md#single-sign-on) for the realm, test, and complete production settings.
 
 ## Verify and run a production build locally
 

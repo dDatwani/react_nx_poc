@@ -202,6 +202,26 @@
         "types": "./dist/cjs/components/date-picker.d.ts",
         "default": "./dist/cjs/components/date-picker.js"
       }
+    },
+    "./components/sso-button": {
+      "import": {
+        "types": "./dist/esm/components/sso-button.d.ts",
+        "default": "./dist/esm/components/sso-button.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/sso-button.d.ts",
+        "default": "./dist/cjs/components/sso-button.js"
+      }
+    },
+    "./components/theme-switcher": {
+      "import": {
+        "types": "./dist/esm/components/theme-switcher.d.ts",
+        "default": "./dist/esm/components/theme-switcher.js"
+      },
+      "require": {
+        "types": "./dist/cjs/components/theme-switcher.d.ts",
+        "default": "./dist/cjs/components/theme-switcher.js"
+      }
     }
   },
   "scripts": {

@@ -1,9 +1,10 @@
 import { Suspense, useEffect, useState, type ComponentType } from "react";
-import { AccountPage } from "../../../../sso/account";
 import type { AccountState } from "../../../../sso/server";
+import { HostThemeControl } from "../../../../shared/theme/HostThemeControl";
 import { ComponentLab } from "../../../../examples/component-lab";
 import type { CatalogData, CatalogProps } from "../../../shared/catalog";
 import { Document } from "../../../shared/Document";
+import { AccountPage } from "./AccountPage";
 
 export type PageData =
   | ({
@@ -82,6 +83,7 @@ export function App({ data, ProductList, ReportPanel }: Props) {
               Account
             </a>
           </nav>
+          <HostThemeControl />
         </div>
       </header>
 

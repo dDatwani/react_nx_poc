@@ -18,3 +18,5 @@ export * from "./components/field.js";
 export * from "./components/widget.js";
 export * from "./components/sidebar.js";
 export * from "./components/date-picker.js";
+export * from "./components/sso-button.js";
+export * from "./components/theme-switcher.js";

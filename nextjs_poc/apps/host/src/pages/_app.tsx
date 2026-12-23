@@ -3,6 +3,7 @@ import type { MouseEvent } from "react";
 import type { AppProps } from "next/app";
 import { SavedProductsCount } from "../components/SavedProductsCount";
 import { StoreProvider } from "../store/store";
+import { HostThemeControl } from "../../../../../shared/theme/HostThemeControl";
 import { HostShell } from "../../../../shared/HostShell";
 import "@react-nx-poc/ui/styles.css";
 import "../../../../shared/catalog.css";
@@ -31,7 +32,12 @@ export default function App({ Component, pageProps, router }: AppProps) {
     <StoreProvider>
       <HostShell
         framework="Next.js"
-        status={<SavedProductsCount />}
+        status={
+          <>
+            <SavedProductsCount />
+            <HostThemeControl />
+          </>
+        }
         navigation={
           <>
             <Link href="/catalog" onClick={navigate}>
